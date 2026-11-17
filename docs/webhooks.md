@@ -32,10 +32,15 @@ This is recommended for multi-store setups (for example: WooCommerce + Shopware 
 ```php
 $raw = file_get_contents('php://input');
 $header = $_SERVER['HTTP_X_XPAYR_SIGNATURE'] ?? '';
-$header = preg_replace('/^sha256=/', '', $header);
-$expected = hash_hmac('sha256', $raw, $webhookSecret);
+$signature = strtolower(preg_replace('/^sha256=/i', '', trim($header)));
 
-if (!hash_equals($expected, $header)) {
+// Fail closed: an empty secret would let anyone forge a valid HMAC.
+if (!is_string($webhookSecret) || $webhookSecret === '') {
+  http_response_code(503);
+  exit('webhook secret not configured');
+}
+$expected = hash_hmac('sha256', $raw, $webhookSecret);
+if (!preg_match('/^[a-f0-9]{64}$/', $signature) || !hash_equals($expected, $signature)) {
   http_response_code(401);
   exit('invalid signature');
 }

@@ -963,10 +963,16 @@ declare(strict_types=1);
           <h3 style="margin-top:14px;">Signature Verification (PHP)</h3>
           <pre><code>$payload = file_get_contents('php://input');
 $header = $_SERVER['HTTP_X_XPAYR_SIGNATURE'] ?? '';
-$secret = getenv('XPAYR_WEBHOOK_SECRET'); // from POST /webhooks response
+$secret = (string) getenv('XPAYR_WEBHOOK_SECRET'); // from POST /webhooks response
 
-$expected = 'sha256=' . hash_hmac('sha256', $payload, $secret);
-if (!hash_equals($expected, $header)) {
+// Fail closed: never accept a webhook when the secret is missing.
+if ($secret === '') {
+    http_response_code(503);
+    exit('Webhook secret not configured');
+}
+$signature = strtolower(preg_replace('/^sha256=/i', '', trim($header)));
+$expected = hash_hmac('sha256', $payload, $secret);
+if (!preg_match('/^[a-f0-9]{64}$/', $signature) || !hash_equals($expected, $signature)) {
     http_response_code(401);
     exit('Invalid signature');
 }
@@ -1065,10 +1071,15 @@ echo 'ok';</code></pre>
 
 $raw = file_get_contents('php://input');
 $header = $_SERVER['HTTP_X_XPAYR_SIGNATURE'] ?? '';
-$header = preg_replace('/^sha256=/', '', $header);
-$expected = hash_hmac('sha256', $raw, $webhookSecret);
+$signature = strtolower(preg_replace('/^sha256=/i', '', trim($header)));
 
-if (!hash_equals($expected, $header)) {
+// Fail closed: an empty secret would let anyone forge a valid HMAC.
+if (!is_string($webhookSecret) || $webhookSecret === '') {
+  http_response_code(503);
+  exit('webhook secret not configured');
+}
+$expected = hash_hmac('sha256', $raw, $webhookSecret);
+if (!preg_match('/^[a-f0-9]{64}$/', $signature) || !hash_equals($expected, $signature)) {
   http_response_code(401);
   exit('invalid signature');
 }</code></pre>
