@@ -10,7 +10,7 @@ Reference callback and HMAC-SHA256 verification patterns across XPayr's 30 platf
 5. Verify `X-XPayr-Signature` against raw request body and handle both `payment.completed` and `payment.underpaid_accepted` (1% tolerance, max $0.50 USD).
 
 ## Recommended Callback Endpoints & Guides
-- **WooCommerce** (`/plugins/woocommerce`): `https://<domain>/?wc-api=wc_gateway_xpayr`
+- **WooCommerce** (`/plugins/woocommerce`): `https://<domain>/wp-json/xpayr/v1/webhook`
 - **Shopify** (`/plugins/shopify`): `https://<app-proxy>/webhooks/xpayr/shopify`
 - **Odoo ERP v16-v18** (`/plugins/odoo`): `https://<odoo-host>/payment/xpayr/webhook`
 - **PrestaShop** (`/plugins/prestashop`): `https://<domain>/module/xpayr/ipn`
