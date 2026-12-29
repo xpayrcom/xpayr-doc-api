@@ -4,7 +4,7 @@ Reference callback and HMAC-SHA256 verification patterns across XPayr's 30 platf
 
 ## Quickstart Flow
 1. Generate `sk_test_...` or `sk_live_...`.
-2. Fetch active 16-chain catalog (Solana, Base, Sui, Aptos, NEAR, Arbitrum, Polygon, Optimism, TRON, XRPL, BNB Chain, Ethereum, Avalanche, TON, Bitcoin, Circle Arc) via `GET /me/networks`.
+2. Fetch the active network catalog (Solana, Base, Arbitrum One, Optimism, Polygon, BNB Smart Chain, Ethereum, Circle Arc) via `GET /me/networks`.
 3. Create Dual Checkout session using `POST /payments`.
 4. Configure signed HMAC-SHA256 callback using `POST /webhooks` or per-order `ipn_callback_url`.
 5. Verify `X-XPayr-Signature` against raw request body and handle both `payment.completed` and `payment.underpaid_accepted` (1% tolerance, max $0.50 USD).

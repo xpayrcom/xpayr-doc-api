@@ -3,7 +3,7 @@
   "info": {
     "title": "XPayr Non-Custodial Crypto Payment Gateway & AI Agent Commerce API (Full Suite)",
     "version": "1.0.0",
-    "description": "Official OpenAPI 3.1.0 specification for XPayr (https://xpayr.com). Supports Dual Checkout (Web3 1-Click Pay & Direct Exchange QR Transfer with On-Chain Explorer Verification), Multi-Chain Payment Links, 1-Year Reusable Links, Automated HTML Invoice Push, Signed HMAC Webhooks, and Policy-Controlled AI Agent Commerce across EVM, TRON, Solana, and Arc Mainnet/Testnet.",
+    "description": "Official OpenAPI 3.1.0 specification for XPayr (https://xpayr.com). Supports Dual Checkout (Web3 1-Click Pay & Direct Exchange QR Transfer with On-Chain Explorer Verification), Multi-Chain Payment Links, 1-Year Reusable Links, Automated HTML Invoice Push, Signed HMAC Webhooks, and Policy-Controlled AI Agent Commerce across EVM, Solana, and Arc Mainnet/Testnet.",
     "contact": {
       "name": "XPayr Developer Engineering",
       "url": "https://xpayr.com/developers",
@@ -104,7 +104,7 @@
                   },
                   "currency": {
                     "type": "string",
-                    "description": "Token symbol (USDT, USDC, SOL, TRX, BNB, ETH, MATIC).",
+                    "description": "Token symbol (USDC, USDT, EURC).",
                     "example": "USDT"
                   },
                   "network": {
@@ -438,7 +438,7 @@
       "get": {
         "operationId": "xpayr_get_supported_networks",
         "summary": "List Supported Networks, Chains & Tokens",
-        "description": "List all active EVM, TRON, Solana, and Arc Mainnet/Testnet blockchain networks, chain IDs, RPC endpoints, splitter contracts, and supported tokens.",
+        "description": "List all active EVM, Solana, and Arc Mainnet/Testnet blockchain networks, chain IDs, RPC endpoints, splitter contracts, and supported tokens.",
         "responses": {
           "200": {
             "description": "Successful List Supported Networks, Chains & Tokens response from XPayr Gateway API v1",

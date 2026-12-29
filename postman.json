@@ -237,7 +237,7 @@
                                 "networks"
                             ]
                         },
-                        "description": "List all active EVM, TRON, Solana, and Arc Mainnet/Testnet blockchain networks, chain IDs, RPC endpoints, splitter contracts, and supported tokens."
+                        "description": "List all active EVM, Solana, and Arc Mainnet/Testnet blockchain networks, chain IDs, RPC endpoints, splitter contracts, and supported tokens."
                     }
                 }
             ]
